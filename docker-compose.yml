@@ -1,0 +1,17 @@
+services:
+  entropy-bot:
+    build: .
+    volumes:
+      - ./entropy.db:/app/entropy.db
+    env_file:
+      - .env
+    restart: unless-stopped
+
+  entropy-agent:
+    build: .
+    command: ["entropy-agent"]
+    env_file:
+      - .env
+    depends_on:
+      - entropy-bot
+    restart: unless-stopped

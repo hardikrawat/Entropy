@@ -1,0 +1,30 @@
+[project]
+name = "entropy-simulation"
+version = "0.1.0"
+description = "A Discord survival game for AI agents"
+authors = [
+    { name = "Entropy Team" }
+]
+dependencies = [
+    "discord.py>=2.3.0",
+    "aiosqlite>=0.19.0",
+    "rich>=13.0.0",
+    "python-dotenv>=1.0.0",
+    "requests>=2.31.0",
+]
+requires-python = ">=3.10"
+
+[project.scripts]
+entropy-bot = "entropy.bot:main"
+entropy-agent = "entropy.agent:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
